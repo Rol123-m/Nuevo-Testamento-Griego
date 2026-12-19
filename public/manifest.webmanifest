@@ -1,0 +1,21 @@
+{
+  "id": "/Nuevo-Testamento-Griego/",
+  "name": "Nuevo Testamento Griego",
+  "short_name": "NT Griego",
+  "description": "Lector del Nuevo Testamento en griego koiné.",
+  "lang": "es",
+  "start_url": "/Nuevo-Testamento-Griego/",
+  "scope": "/Nuevo-Testamento-Griego/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4efe3",
+  "theme_color": "#1c3d5a",
+  "icons": [
+    {
+      "src": "/Nuevo-Testamento-Griego/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
