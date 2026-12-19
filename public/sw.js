@@ -46,11 +46,13 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);
+    const isData = url.pathname.endsWith('/data/nt.json');
     const refresh = fetch(request).then((response) => {
       if (response.ok && response.type === 'basic') cache.put(request, response.clone());
       return response;
     }).catch(() => null);
 
+    if (isData) return (await refresh) || cached || Response.error();
     if (cached) {
       event.waitUntil(refresh);
       return cached;
