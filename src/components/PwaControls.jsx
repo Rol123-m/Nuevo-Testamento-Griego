@@ -52,7 +52,14 @@ export default function PwaControls() {
   }, [])
 
   async function installApp() {
-    if (!installPrompt) return
+    if (!installPrompt) {
+      const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent)
+      const instructions = isAppleMobile
+        ? 'Para instalar en iPhone o iPad: abre esta página en Safari, pulsa Compartir y elige “Añadir a pantalla de inicio”.'
+        : 'Para instalar: en Android abre el menú ⋮ y elige “Instalar aplicación” o “Añadir a pantalla de inicio”. En Chrome o Edge de escritorio, usa el icono Instalar de la barra de direcciones o el menú del navegador.'
+      window.alert(instructions)
+      return
+    }
     await installPrompt.prompt()
     await installPrompt.userChoice
     setInstallPrompt(null)
@@ -78,11 +85,8 @@ export default function PwaControls() {
   if (updateReady) {
     return <button className="pwa-boton pwa-actualizar" onClick={applyUpdate} title="Instalar la versión más reciente">↻ Actualizar</button>
   }
-  if (installPrompt) {
-    return <button className="pwa-boton" onClick={installApp}>＋ Instalar app</button>
-  }
   if (installed) {
     return <button className="pwa-boton pwa-instalada" onClick={checkForUpdates} disabled={checking} title="Buscar una versión nueva">{checking ? 'Comprobando…' : '✓ App instalada'}</button>
   }
-  return <button className="pwa-boton" onClick={checkForUpdates} disabled={!registration || checking} title="Comprobar si hay una versión nueva">{checking ? 'Comprobando…' : '↻ Buscar actualización'}</button>
+  return <button className="pwa-boton" onClick={installApp}>＋ Instalar app</button>
 }
