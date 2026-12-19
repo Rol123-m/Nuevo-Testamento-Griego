@@ -3,6 +3,7 @@ import HomePage from './components/HomePage.jsx'
 import BookPage from './components/BookPage.jsx'
 import ChapterPage from './components/ChapterPage.jsx'
 import Loader from './components/Loader.jsx'
+import PwaControls from './components/PwaControls.jsx'
 import { nf } from './lib/nt.js'
 
 // ---------- Router por hash ----------
@@ -178,6 +179,7 @@ export default function App() {
               <button className={mode === 'linea' ? 'activo' : ''} onClick={() => setMode('linea')}>Por verso</button>
             </div>
           )}
+          <PwaControls />
           <div className="segmentado" role="group" aria-label="Tamaño del texto">
             <button onClick={() => setFontStep((f) => Math.max(0, f - 1))} aria-label="Reducir tamaño del texto">A−</button>
             <button onClick={() => setFontStep((f) => Math.min(FONT_STEPS.length - 1, f + 1))} aria-label="Aumentar tamaño del texto">A+</button>
