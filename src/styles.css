@@ -807,3 +807,43 @@ button.btn-primario:hover {
     transition: none;
   }
 }
+
+
+/* ============ Instalación y actualización PWA ============ */
+.pwa-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--dorado);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--acentuado);
+  font-size: 12.5px;
+  font-weight: 750;
+  white-space: nowrap;
+  box-shadow: var(--sombra);
+  transition: background .15s ease, transform .15s ease;
+}
+.pwa-boton:hover:not(:disabled) {
+  background: var(--dorado-suave);
+  transform: translateY(-1px);
+}
+.pwa-boton:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+.pwa-actualizar {
+  background: var(--acentuado);
+  color: var(--acentuado-tinta);
+  border-color: var(--acentuado);
+}
+.pwa-instalada {
+  border-color: var(--linea);
+  color: var(--tinta-suave);
+  box-shadow: none;
+}
+@media (max-width: 640px) {
+  .pwa-boton { flex: 1 1 auto; }
+}
