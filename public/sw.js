@@ -53,10 +53,7 @@ self.addEventListener('fetch', (event) => {
     }).catch(() => null);
 
     if (isData) return (await refresh) || cached || Response.error();
-    if (cached) {
-      event.waitUntil(refresh);
-      return cached;
-    }
+    if (cached) return cached;
     return (await refresh) || Response.error();
   })());
 });
